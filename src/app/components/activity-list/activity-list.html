@@ -1,0 +1,39 @@
+<section class="panel" aria-labelledby="activity-title">
+  <header>
+    <h2 id="activity-title">Recent activity</h2>
+    <span>{{ activity().length }} public events</span>
+  </header>
+  @if (activity().length) {
+    <ol>
+      @for (item of activity(); track item.occurredAt + item.description) {
+        <li>
+          <div class="event-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="6" cy="5" r="2"></circle>
+              <circle cx="18" cy="7" r="2"></circle>
+              <circle cx="8" cy="19" r="2"></circle>
+              <path d="M6 7v4a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4V9M8 17v-2"></path>
+            </svg>
+          </div>
+          <time [attr.datetime]="item.occurredAt">{{ item.occurredAt | date: 'mediumDate' }}</time>
+          <div class="event-copy">
+            <strong>{{ item.description }}</strong>
+            <span>{{ item.repo }}</span>
+          </div>
+          <span class="event-type">{{ item.type }}</span>
+          @if (item.url) {
+            <a
+              [href]="item.url"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Open activity on GitHub"
+              >→</a
+            >
+          }
+        </li>
+      }
+    </ol>
+  } @else {
+    <div class="empty">No recent public activity was returned by GitHub.</div>
+  }
+</section>

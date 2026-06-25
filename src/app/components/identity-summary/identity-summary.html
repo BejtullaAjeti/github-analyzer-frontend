@@ -1,0 +1,67 @@
+<section class="identity" aria-labelledby="result-name">
+  <div class="profile">
+    @if (result().avatarUrl) {
+      <img [src]="result().avatarUrl" alt="" width="72" height="72" />
+    } @else {
+      <div class="avatar-fallback" aria-hidden="true">
+        {{ result().username.slice(0, 1).toUpperCase() }}
+      </div>
+    }
+    <div>
+      <div class="target-type">
+        {{ result().targetType === 'user' ? 'Public profile' : 'Public repository' }}
+      </div>
+      <h1 id="result-name">{{ result().displayName || result().username }}</h1>
+      @if (result().displayName && result().displayName !== result().username) {
+        <a [href]="result().profileUrl" target="_blank" rel="noreferrer"
+          >&#64;{{ result().username }}</a
+        >
+      }
+      <p>Joined GitHub {{ result().registrationDate | date: 'MMM d, y' }}</p>
+    </div>
+  </div>
+
+  <dl class="metrics">
+    <div>
+      <dt>Commit count</dt>
+      <dd>{{ result().commitCount | number }}</dd>
+      <span>{{ result().commitCountScope }}</span>
+    </div>
+    <div>
+      <dt>Primary language</dt>
+      <dd>{{ result().primaryLanguage || 'Not detected' }}</dd>
+      <span>{{ result().languageScope }}</span>
+    </div>
+    <div>
+      <dt>Repositories</dt>
+      <dd>{{ result().repoCount | number }}</dd>
+      <span>{{
+        result().targetType === 'user' ? 'Public repositories' : 'Selected repository'
+      }}</span>
+    </div>
+    <div>
+      <dt>Last commit</dt>
+      <dd class="date-value">
+        {{ result().lastCommitDate ? (result().lastCommitDate | date: 'MMM d, y') : 'Unavailable' }}
+      </dd>
+      <span>{{
+        result().lastCommitDate
+          ? (result().lastCommitDate | date: 'shortTime')
+          : 'No public push found'
+      }}</span>
+    </div>
+  </dl>
+
+  <div class="pulse" aria-label="Recent activity pulse">
+    <div class="pulse__heading">
+      <span>Activity pulse</span>
+      <strong>{{ result().activity.length }} recent events</strong>
+    </div>
+    <div class="pulse__bars" aria-hidden="true">
+      @for (height of pulseBars(); track $index) {
+        <i [style.height.%]="height"></i>
+      }
+    </div>
+    <div class="pulse__axis"><span>Earlier</span><span>Latest</span></div>
+  </div>
+</section>

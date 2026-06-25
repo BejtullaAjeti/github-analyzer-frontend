@@ -1,0 +1,133 @@
+.panel {
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 54px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+header span {
+  color: var(--muted);
+  font: 500 0.67rem var(--font-mono);
+}
+
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: 34px 100px minmax(0, 1fr) 90px 24px;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+li:last-child {
+  border-bottom: 0;
+}
+
+.event-icon {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--muted);
+}
+
+.event-icon svg {
+  width: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+time {
+  color: var(--muted);
+  font: 500 0.66rem var(--font-mono);
+}
+
+.event-copy {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  gap: 9px;
+}
+
+.event-copy strong {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 0.73rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-copy span {
+  overflow: hidden;
+  color: var(--accent);
+  font-size: 0.67rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.event-type {
+  justify-self: end;
+  padding: 4px 7px;
+  border: 1px solid #b9e4d0;
+  border-radius: 5px;
+  background: var(--success-soft);
+  color: var(--success);
+  font: 600 0.6rem var(--font-mono);
+}
+
+li > a {
+  color: var(--muted);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.empty {
+  display: grid;
+  min-height: 130px;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 760px) {
+  li {
+    grid-template-columns: 32px minmax(0, 1fr) 20px;
+    padding-block: 10px;
+  }
+
+  time,
+  .event-type {
+    display: none;
+  }
+
+  .event-copy {
+    flex-direction: column;
+    gap: 3px;
+  }
+}

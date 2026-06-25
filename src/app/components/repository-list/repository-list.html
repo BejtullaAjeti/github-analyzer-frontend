@@ -1,0 +1,62 @@
+<section class="panel" aria-labelledby="repositories-title">
+  <header>
+    <h2 id="repositories-title">
+      Repositories <span>({{ repos().length | number }})</span>
+    </h2>
+    @if (repos().length > 8) {
+      <button type="button" (click)="expanded.set(!expanded())">
+        {{ expanded() ? 'Show fewer' : 'View all repositories' }}
+      </button>
+    }
+  </header>
+  @if (repos().length) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Repository</th>
+            <th>Description</th>
+            <th>Language</th>
+            <th>Stars</th>
+            <th>Last activity</th>
+            <th><span class="sr-only">Open</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (repo of visibleRepos(); track repo.fullName) {
+            <tr>
+              <td>
+                <a [href]="repo.url" target="_blank" rel="noreferrer">{{ repo.name }}</a>
+                @if (repo.isFork) {
+                  <span class="fork">fork</span>
+                }
+              </td>
+              <td class="description">{{ repo.description || 'No description provided.' }}</td>
+              <td>
+                @if (repo.primaryLanguage) {
+                  <span class="language"><i></i>{{ repo.primaryLanguage }}</span>
+                } @else {
+                  <span class="muted">—</span>
+                }
+              </td>
+              <td class="mono">{{ repo.stars | number }}</td>
+              <td class="date">{{ repo.pushedAt | date: 'mediumDate' }}</td>
+              <td>
+                <a
+                  class="arrow"
+                  [href]="repo.url"
+                  target="_blank"
+                  rel="noreferrer"
+                  [attr.aria-label]="'Open ' + repo.fullName"
+                  >→</a
+                >
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <div class="empty">No public repositories were returned.</div>
+  }
+</section>

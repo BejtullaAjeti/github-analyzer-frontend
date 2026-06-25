@@ -1,0 +1,94 @@
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.panel {
+  height: 100%;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+header span {
+  color: var(--muted);
+  font-size: 0.7rem;
+}
+
+.bar {
+  display: flex;
+  overflow: hidden;
+  height: 11px;
+  margin: 22px 0 16px;
+  border-radius: 99px;
+  background: var(--surface);
+}
+
+.bar span + span {
+  box-shadow: -1px 0 #fff;
+}
+
+ul {
+  display: grid;
+  gap: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 58px 66px;
+  align-items: center;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--ink-soft);
+  font-weight: 600;
+}
+
+.name i {
+  flex: 0 0 9px;
+  width: 9px;
+  height: 9px;
+  margin-right: 9px;
+  border-radius: 50%;
+}
+
+strong {
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.bytes {
+  font-family: var(--font-mono);
+  text-align: right;
+}
+
+.empty {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.78rem;
+  text-align: center;
+}

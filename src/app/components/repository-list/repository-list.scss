@@ -1,0 +1,146 @@
+:host {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.panel {
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: #fff;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+h2 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+h2 span {
+  color: var(--muted);
+  font-weight: 500;
+}
+
+button {
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: 700 0.7rem var(--font-sans);
+  cursor: pointer;
+}
+
+.table-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  min-width: 780px;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: #fbfcfe;
+  color: var(--muted);
+  font-size: 0.61rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+td {
+  max-width: 320px;
+  color: var(--ink-soft);
+  font-size: 0.73rem;
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+tbody tr:hover {
+  background: #fafbff;
+}
+
+td > a:not(.arrow) {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.fork {
+  margin-left: 7px;
+  color: var(--muted);
+  font: 500 0.58rem var(--font-mono);
+}
+
+.description {
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.language {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.language i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.mono,
+.date {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.arrow {
+  color: var(--muted);
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.empty {
+  display: grid;
+  min-height: 180px;
+  place-items: center;
+  color: var(--muted);
+  font-size: 0.8rem;
+}

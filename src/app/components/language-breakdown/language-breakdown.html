@@ -1,0 +1,28 @@
+<section class="panel" aria-labelledby="languages-title">
+  <header>
+    <h2 id="languages-title">Languages</h2>
+    <span>By bytes of code</span>
+  </header>
+  @if (languages().length) {
+    <div class="bar" aria-label="Language percentage breakdown">
+      @for (language of languages(); track language.name) {
+        <span
+          [style.width.%]="language.percentage"
+          [style.background]="language.color"
+          [attr.title]="language.name + ' ' + language.percentage + '%'"
+        ></span>
+      }
+    </div>
+    <ul>
+      @for (language of languages(); track language.name) {
+        <li>
+          <span class="name"><i [style.background]="language.color"></i>{{ language.name }}</span>
+          <strong>{{ language.percentage | number: '1.1-1' }}%</strong>
+          <span class="bytes">{{ formatBytes(language.bytes) }}</span>
+        </li>
+      }
+    </ul>
+  } @else {
+    <div class="empty">GitHub has not reported language data for this target.</div>
+  }
+</section>
